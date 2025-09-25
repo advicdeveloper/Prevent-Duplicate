@@ -1,0 +1,28 @@
+function onLoad(executionContext) {
+    var formContext = executionContext.getFormContext();
+
+    try {
+        // Get statecode and statuscode values
+        var stateCode = formContext.getAttribute("statecode")?.getValue();
+        var statusCode = formContext.getAttribute("statuscode")?.getValue();
+
+        // Check condition: statecode = 0 (Active) and statuscode = 1
+        if (stateCode === 0 && statusCode === 1) {
+            // Lock all controls
+            formContext.ui.controls.forEach(function (control) {
+                if (control && control.setDisabled) {
+                    control.setDisabled(true);
+                }
+            });
+
+            // Add notification bar at the top
+            formContext.ui.setFormNotification(
+                "🔒This record is read-only .",
+                "INFO",
+                "readOnlyMessage"
+            );
+        }
+    } catch (e) {
+        console.error("Error in onLoad: ", e.message);
+    }
+}
